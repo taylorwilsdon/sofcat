@@ -166,6 +166,9 @@ badges, a deferral, Cancel during the download, and a few featured items
   when the service queues it behind running installs.
 - `?scrollbar=slim`: branding `scrollbar: slim`, a thin scrollbar on the
   content alone, starting under the banner and the bar.
+- `?home=shelves`: branding `home: shelves`, each tab's landing with a
+  Featured row and a shelf per category above the grid; the skills store has
+  enough items and categories to fill them (`?store=skills&home=shelves`).
 - `?dialog`: branding `item_view: dialog` over the store's branding, so items
   open in a dialog; combine it with the others (`?store=skills&dialog`).
 - `?branding=<json>`: a URL-encoded JSON object of branding fields laid over

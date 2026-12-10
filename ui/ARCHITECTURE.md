@@ -56,7 +56,7 @@ answer echoes the `id` with a `result` or an `error`:
 | --- | --- | --- |
 | `getServiceInfo` | none | `{version, protocolVersion: "2.0", apiVersion: 1, capabilities: [methods], busy, uptimeSeconds}` |
 | `listOptionalInstalls` | none | `{items: [OptionalInstallItem]}` (shape below) |
-| `getBranding` | none | `Branding`: `{title, tagline, helpUrl, helpLabel, linkPlacement, linkPosition, accent, logoMime, logoBase64, backgroundMime, backgroundBase64, backgroundText, listHeading, appliesToFilterLabel, titleSize, taglineSize, contentWidth, filterPlacement, navPlacement, categoryFilter, appBarBrand, bannerStyle, bannerAlign, bannerHeight, itemView, scrollbar, progress, refreshIntervalSeconds, sections?}` |
+| `getBranding` | none | `Branding`: `{title, tagline, helpUrl, helpLabel, linkPlacement, linkPosition, accent, logoMime, logoBase64, backgroundMime, backgroundBase64, backgroundText, listHeading, appliesToFilterLabel, titleSize, taglineSize, contentWidth, filterPlacement, navPlacement, categoryFilter, appBarBrand, bannerStyle, bannerAlign, bannerHeight, itemView, scrollbar, home, progress, refreshIntervalSeconds, sections?}` |
 | `getItemIcon` | `{iconName}` | `{mime, base64}`, both empty when the service holds no icon by that name |
 | `installItem` | `{itemName, placement?}` | `AcceptedOperation` |
 | `removeItem` | `{itemName, placement?}` | `AcceptedOperation` |
@@ -584,7 +584,7 @@ every run, so a policy change applies from the next run without a restart:
    `title_size`, `tagline_size`, `content_width`, `filter_placement`,
    `nav_placement`, `category_filter`,
    `app_bar_brand`, `banner_style`, `banner_align`, `banner_height`, `item_view`,
-   `scrollbar`, `progress`, `refresh_interval`;
+   `scrollbar`, `home`, `progress`, `refresh_interval`;
    `sections` is a REG_MULTI_SZ).
 2. The `branding:` block in `config.yaml`.
 3. Nothing, and the UI keeps its default look.
@@ -654,6 +654,21 @@ scroll or behind the open dialog. With focus on the body, a key after a click
 inside `main` or another such scroller is left to the web view, which scrolls
 the scroller last clicked. No script reads
 the scroll position, so nothing else depends on which element scrolls.
+`home` must be `grid` or `shelves`; the UI sets it as `data-home` on the root
+element, and anything else is `grid`. For `shelves` a list tab with no search
+text and neither filter chosen (`isLanding`) shows `#home-shelves` above the
+grid: a Featured row of the tab's items with a `featuredRank`, in rank order
+(`featured`), a shelf per category in `categories()` order with "Other" last,
+each its first ten items by name (`shelves`), and an "All items" heading over
+the grid; a tab with neither shows the grid alone, and so does My items. A
+shelf's See all sets the Category select, as the select or the bar's list
+does. A tile carries the grid card's parts under the grid card's classes, so
+`paintCard` and `renderCardFor` paint it, its action, Cancel and status line,
+with the card; `syncRow` keeps a tile whose item is unchanged, as
+`renderGrid` keeps a card, so a refresh rebuilds nothing on screen. An item
+opened from a tile grows out of it and gives its name focus back. Each row
+scrolls sideways with no scrollbar, and its scroll buttons, out of the tab
+order, read only the row's own `scrollLeft`.
 `link_placement` must be `banner` or `app_bar`, and `link_position` `auto`,
 `top_left`, `top_right`, `bottom_left` or `bottom_right`; anything else is the
 first. The UI moves the one link button to the app bar's end, before the

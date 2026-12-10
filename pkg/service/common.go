@@ -358,10 +358,11 @@ func brandingSummary(b branding.Branding) (string, error) {
 		BannerHeight         string   `json:"bannerHeight"`
 		ItemView             string   `json:"itemView"`
 		Scrollbar            string   `json:"scrollbar"`
+		Home                 string   `json:"home"`
 		Progress             string   `json:"progress"`
 		RefreshSeconds       int      `json:"refreshIntervalSeconds"`
 		Sections             []string `json:"sections,omitempty"`
-	}{b.Title, b.Tagline, b.HelpURL, b.HelpLabel, b.LinkPlacement, b.LinkPosition, b.Accent, b.LogoMime, len(logo), b.BackgroundMime, len(background), b.BackgroundText, b.ListHeading, b.AppliesToFilterLabel, b.TitleSize, b.TaglineSize, b.ContentWidth, b.FilterPlacement, b.NavPlacement, b.CategoryFilter, b.AppBarBrand, b.BannerStyle, b.BannerAlign, b.BannerHeight, b.ItemView, b.Scrollbar, b.Progress, b.RefreshIntervalSeconds, b.Sections})
+	}{b.Title, b.Tagline, b.HelpURL, b.HelpLabel, b.LinkPlacement, b.LinkPosition, b.Accent, b.LogoMime, len(logo), b.BackgroundMime, len(background), b.BackgroundText, b.ListHeading, b.AppliesToFilterLabel, b.TitleSize, b.TaglineSize, b.ContentWidth, b.FilterPlacement, b.NavPlacement, b.CategoryFilter, b.AppBarBrand, b.BannerStyle, b.BannerAlign, b.BannerHeight, b.ItemView, b.Scrollbar, b.Home, b.Progress, b.RefreshIntervalSeconds, b.Sections})
 	return string(line), err
 }
 
